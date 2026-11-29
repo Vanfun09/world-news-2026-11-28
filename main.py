@@ -21,8 +21,8 @@ def validate_image(data: bytes) -> None:
     if len(data) < 24:
         raise ValueError("entry.png is truncated before its dimensions")
     width, height = struct.unpack(">II", data[16:24])
-    if width > MAX_SIDE or height > MAX_SIDE:
-        raise ValueError("entry.png exceeds 1024 pixels per side")
+    if width != MAX_SIDE or height != MAX_SIDE:
+        raise ValueError("entry.png must be exactly 1024 by 1024 pixels")
 
 
 def main() -> None:
